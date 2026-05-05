@@ -1,0 +1,1313 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Maison Grill — Restaurant Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:      #0a0a0a;
+      --black-soft: #111111;
+      --black-card: #161616;
+      --gold:       #c9a84c;
+      --gold-light: #e2c97e;
+      --gold-dark:  #a07830;
+      --white:      #ffffff;
+      --white-dim:  #e8e8e8;
+      --grey:       #777777;
+      --grey-light: #aaaaaa;
+      --transition: .35s cubic-bezier(.25,.8,.25,1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    ::selection { background: var(--gold); color: var(--black); }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    .gold-text {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .gold-line {
+      width: 50px; height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 16px 0 0;
+    }
+    .gold-line.center { margin: 16px auto 0; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.up    { transform: translateY(32px); }
+    .reveal.left  { transform: translateX(-40px); }
+    .reveal.right { transform: translateX(40px); }
+    .reveal.fade  { transform: none; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 22px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background var(--transition), padding var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(10,10,10,.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 14px 48px;
+      border-bottom: 1px solid rgba(201,168,76,.13);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: .04em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--white-dim);
+      text-decoration: none;
+      font-size: .85rem;
+      font-weight: 500;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      position: relative;
+      transition: color var(--transition);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .btn-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--black);
+      font-family: 'Inter', sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 11px 24px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(201,168,76,.3);
+      transition: transform .2s, box-shadow .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-call::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.2), transparent);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .btn-call:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,.45); }
+    .btn-call:hover::before { opacity: 1; }
+    .btn-call:active { transform: translateY(0); }
+
+    .btn-outline-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--gold);
+      font-family: 'Inter', sans-serif;
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 12px 28px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(201,168,76,.5);
+      text-decoration: none;
+      transition: background var(--transition), border-color var(--transition), color var(--transition);
+    }
+    .btn-outline-gold:hover {
+      background: rgba(201,168,76,.08);
+      border-color: var(--gold);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(10,10,10,.97);
+      backdrop-filter: blur(20px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      transition: color .2s;
+    }
+    .mobile-nav a:hover { color: var(--gold); }
+    .mobile-close {
+      position: absolute; top: 22px; right: 24px;
+      background: none; border: none;
+      color: var(--white); font-size: 1.8rem;
+      cursor: pointer; padding: 6px;
+    }
+
+    #hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1544025162-d76694265947?w=1800&q=80') center center / cover no-repeat;
+      z-index: 0;
+      transform: scale(1.04);
+      animation: heroZoom 14s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.04); }
+      to   { transform: scale(1.1); }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(10,10,10,.55) 0%, rgba(10,10,10,.65) 50%, rgba(10,10,10,.92) 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 820px;
+      padding: 0 24px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,168,76,.13);
+      border: 1px solid rgba(201,168,76,.35);
+      color: var(--gold);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      padding: 7px 18px;
+      border-radius: 50px;
+      margin-bottom: 28px;
+      animation: fadeDown .8s ease both;
+    }
+    .badge-dot {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50%      { opacity:.4; transform:scale(.6); }
+    }
+    @keyframes fadeDown {
+      from { opacity:0; transform:translateY(-16px); }
+      to   { opacity:1; transform:none; }
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.2rem, 9vw, 6.8rem);
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -.01em;
+      margin-bottom: 22px;
+      animation: fadeUp .9s .15s ease both;
+    }
+    .hero-title em { display: block; font-style: italic; }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: rgba(255,255,255,.75);
+      max-width: 500px;
+      margin: 0 auto 42px;
+      line-height: 1.7;
+      font-weight: 300;
+      animation: fadeUp .9s .28s ease both;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp .9s .4s ease both;
+    }
+
+    .btn-call-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--black);
+      font-family: 'Inter', sans-serif;
+      font-size: .92rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 6px 28px rgba(201,168,76,.4);
+      transition: transform .2s, box-shadow .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-call-hero::before {
+      content:'';
+      position:absolute; inset:0;
+      background: linear-gradient(135deg, rgba(255,255,255,.22), transparent);
+      opacity:0; transition: opacity .3s;
+    }
+    .btn-call-hero:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(201,168,76,.55); }
+    .btn-call-hero:hover::before { opacity:1; }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,.4);
+      font-size: .68rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      animation: fadeUp 1s .7s ease both;
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(201,168,76,.6), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity:.6; transform: scaleY(1); }
+      50%      { opacity:1;  transform: scaleY(1.1); }
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(24px); }
+      to   { opacity:1; transform:none; }
+    }
+
+    .hero-stats {
+      position: absolute;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      gap: 52px;
+      animation: fadeUp 1s .55s ease both;
+    }
+    .h-stat { text-align: center; }
+    .h-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .h-stat-label {
+      font-size: .68rem;
+      color: rgba(255,255,255,.45);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    #intro {
+      background: var(--black-card);
+      border-top: 1px solid rgba(201,168,76,.1);
+      border-bottom: 1px solid rgba(201,168,76,.1);
+      padding: 28px 24px;
+      overflow: hidden;
+    }
+    .intro-ticker {
+      display: flex;
+      gap: 60px;
+      align-items: center;
+      white-space: nowrap;
+      animation: ticker 22s linear infinite;
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .ticker-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--grey-light);
+      flex-shrink: 0;
+    }
+    .ticker-dot { color: var(--gold); font-size: 1rem; }
+
+    #menu { background: var(--black); padding: 100px 24px; }
+
+    .menu-header { text-align: center; margin-bottom: 60px; }
+
+    .menu-tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 52px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.1);
+      color: var(--grey-light);
+      font-family: 'Inter', sans-serif;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 9px 22px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), color var(--transition);
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: rgba(201,168,76,.1);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .menu-section { display: none; }
+    .menu-section.active { display: block; }
+
+    .menu-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .menu-card {
+      background: var(--black-card);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 14px;
+      padding: 24px 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .menu-card::before {
+      content:'';
+      position:absolute; inset:0;
+      background: linear-gradient(135deg, rgba(201,168,76,.04), transparent 60%);
+      opacity:0; transition: opacity var(--transition);
+    }
+    .menu-card:hover {
+      border-color: rgba(201,168,76,.25);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0,0,0,.4);
+    }
+    .menu-card:hover::before { opacity:1; }
+
+    .menu-card-emoji {
+      font-size: 2rem;
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, rgba(201,168,76,.12), rgba(201,168,76,.04));
+      border: 1px solid rgba(201,168,76,.18);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform var(--transition);
+    }
+    .menu-card:hover .menu-card-emoji { transform: scale(1.06); }
+
+    .menu-card-body { flex: 1; }
+    .menu-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+    .menu-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .menu-card-price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-left: 12px;
+    }
+    .menu-card-desc { font-size: .82rem; color: var(--grey-light); line-height: 1.6; }
+    .menu-badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(201,168,76,.1);
+      border: 1px solid rgba(201,168,76,.2);
+      color: var(--gold);
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 50px;
+    }
+
+    #galerie { background: var(--black-soft); padding: 100px 24px; }
+    .galerie-header { text-align: center; margin-bottom: 52px; }
+
+    .galerie-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 260px 260px;
+      gap: 14px;
+    }
+
+    .gal-item { border-radius: 14px; overflow: hidden; position: relative; cursor: pointer; }
+    .gal-item:first-child { grid-row: 1 / 3; }
+    .gal-item:nth-child(2), .gal-item:nth-child(5) { grid-column: 2; }
+    .gal-item:nth-child(3), .gal-item:nth-child(6) { grid-column: 3; }
+
+    .gal-img {
+      width: 100%; height: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: transform .55s ease;
+    }
+    .gal-item:hover .gal-img { transform: scale(1.07); }
+
+    .gal-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,.7) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition);
+      display: flex; align-items: flex-end; padding: 20px;
+    }
+    .gal-item:hover .gal-overlay { opacity: 1; }
+
+    .gal-label {
+      font-family: 'Playfair Display', serif;
+      font-size: .95rem; font-weight: 600;
+      color: var(--white); font-style: italic;
+    }
+
+    .gal-img-1 { background-image: url('https://images.unsplash.com/photo-1558030006-450675393462?w=800&q=80'); }
+    .gal-img-2 { background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700&q=80'); }
+    .gal-img-3 { background-image: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=700&q=80'); }
+    .gal-img-4 { background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?w=700&q=80'); }
+    .gal-img-5 { background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700&q=80'); }
+
+    #avis { background: var(--black); padding: 100px 24px; }
+    .avis-header { text-align: center; margin-bottom: 56px; }
+
+    .avis-grid {
+      max-width: 1000px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .avis-card {
+      background: var(--black-card);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 16px; padding: 30px 26px; position: relative;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+    .avis-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201,168,76,.2);
+      box-shadow: 0 14px 44px rgba(0,0,0,.4);
+    }
+    .avis-card.featured {
+      border-color: rgba(201,168,76,.22);
+      background: linear-gradient(145deg, rgba(201,168,76,.05), var(--black-card) 60%);
+    }
+
+    .avis-quote {
+      position: absolute; top: 22px; right: 24px;
+      font-size: 2.8rem; font-family: 'Playfair Display', serif;
+      color: rgba(201,168,76,.12); line-height: 1;
+    }
+
+    .avis-stars { display: flex; gap: 3px; margin-bottom: 16px; }
+    .star { color: var(--gold); font-size: .85rem; }
+
+    .avis-text {
+      font-size: .875rem; color: var(--grey-light);
+      line-height: 1.75; font-style: italic; margin-bottom: 22px;
+    }
+
+    .avis-author {
+      display: flex; align-items: center; gap: 12px;
+      padding-top: 18px; border-top: 1px solid rgba(255,255,255,.06);
+    }
+    .avis-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .85rem; color: var(--black); flex-shrink: 0;
+    }
+    .avis-name { font-weight: 600; font-size: .88rem; margin-bottom: 2px; }
+    .avis-date { font-size: .72rem; color: var(--grey); }
+
+    .avis-source {
+      position: absolute; top: 22px; left: 26px;
+      font-size: .65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--gold); background: rgba(201,168,76,.1);
+      border: 1px solid rgba(201,168,76,.2); padding: 3px 9px; border-radius: 50px;
+    }
+
+    #maps { background: var(--black-soft); padding: 100px 24px; }
+
+    .maps-wrap {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.6fr;
+      gap: 48px; align-items: center;
+    }
+
+    .maps-info .section-eyebrow { display: block; margin-bottom: 10px; }
+
+    .maps-details { margin-top: 28px; display: flex; flex-direction: column; gap: 18px; }
+
+    .maps-detail-item { display: flex; gap: 14px; align-items: flex-start; }
+    .maps-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, rgba(201,168,76,.15), rgba(201,168,76,.05));
+      border: 1px solid rgba(201,168,76,.2); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .maps-detail-title {
+      font-size: .7rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 3px;
+    }
+    .maps-detail-text { font-size: .88rem; color: var(--grey-light); line-height: 1.5; }
+    .maps-cta { margin-top: 32px; }
+
+    .map-container {
+      border-radius: 18px; overflow: hidden;
+      border: 1px solid rgba(201,168,76,.15);
+      box-shadow: 0 20px 60px rgba(0,0,0,.5); height: 400px;
+    }
+    .map-container iframe {
+      width: 100%; height: 100%; border: none;
+      filter: grayscale(40%) invert(5%);
+    }
+
+    #cta-band {
+      background: linear-gradient(135deg, rgba(201,168,76,.12) 0%, rgba(10,10,10,.8) 100%), var(--black-card);
+      border-top: 1px solid rgba(201,168,76,.15);
+      border-bottom: 1px solid rgba(201,168,76,.15);
+      padding: 72px 24px; text-align: center;
+    }
+    .cta-band-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700; margin-bottom: 14px;
+    }
+    .cta-band-sub {
+      color: var(--grey-light); font-size: .95rem;
+      max-width: 440px; margin: 0 auto 36px; line-height: 1.65;
+    }
+    .cta-band-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    footer {
+      background: var(--black-soft);
+      border-top: 1px solid rgba(255,255,255,.05);
+      padding: 60px 24px 28px;
+    }
+
+    .footer-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr;
+      gap: 48px; margin-bottom: 48px;
+    }
+
+    .footer-brand-desc { color: var(--grey-light); font-size: .85rem; line-height: 1.7; margin: 18px 0 24px; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.45rem; font-weight: 900; }
+    .footer-logo span { color: var(--gold); }
+
+    .footer-socials { display: flex; gap: 10px; }
+    .soc-btn {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: var(--grey-light); text-decoration: none; font-size: .8rem; font-weight: 700;
+      transition: background var(--transition), border-color var(--transition), color var(--transition);
+    }
+    .soc-btn:hover { background: rgba(201,168,76,.12); border-color: var(--gold); color: var(--gold); }
+
+    .footer-col h4 {
+      font-size: .72rem; font-weight: 700; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--white); margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { color: var(--grey-light); text-decoration: none; font-size: .855rem; transition: color var(--transition); }
+    .footer-col ul li a:hover { color: var(--gold); }
+
+    .footer-contact-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 14px; }
+    .f-icon { color: var(--gold); flex-shrink: 0; margin-top: 1px; }
+    .footer-contact-row p { color: var(--grey-light); font-size: .855rem; line-height: 1.5; }
+    .footer-contact-row strong {
+      color: var(--white); display: block; margin-bottom: 1px;
+      font-size: .78rem; text-transform: uppercase; letter-spacing: .06em;
+    }
+
+    .footer-bottom {
+      max-width: 1100px; margin: 0 auto; padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,.06);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .footer-bottom p { color: var(--grey); font-size: .78rem; }
+    .footer-bottom span { color: var(--gold); }
+
+    .float-ring {
+      position: fixed; bottom: 24px; right: 24px;
+      width: 64px; height: 64px; border-radius: 50%;
+      border: 2px solid rgba(201,168,76,.35); z-index: 998;
+      pointer-events: none; animation: floatRing 2.4s ease-in-out infinite;
+    }
+    @keyframes floatRing {
+      0%   { transform: scale(1); opacity: .65; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .float-btn {
+      position: fixed; bottom: 28px; right: 28px; z-index: 999;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 26px rgba(201,168,76,.42); cursor: pointer;
+      text-decoration: none; color: var(--black); transition: transform .2s, box-shadow .3s;
+    }
+    .float-btn:hover { transform: scale(1.1); box-shadow: 0 10px 38px rgba(201,168,76,.6); }
+    .float-btn svg { width: 22px; height: 22px; }
+
+    @media (max-width: 960px) {
+      #navbar { padding: 18px 24px; }
+      #navbar.scrolled { padding: 13px 24px; }
+      .nav-links, .nav-cta-desktop { display: none; }
+      .hamburger { display: flex; }
+      .maps-wrap { grid-template-columns: 1fr; }
+      .galerie-grid { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3,220px); }
+      .gal-item:first-child { grid-row: auto; }
+      .gal-item:nth-child(2), .gal-item:nth-child(5) { grid-column: auto; }
+      .gal-item:nth-child(3), .gal-item:nth-child(6) { grid-column: auto; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 600px) {
+      #hero { min-height: 100svh; }
+      .hero-stats { gap: 28px; bottom: 80px; }
+      .galerie-grid { grid-template-columns: 1fr; grid-template-rows: repeat(5,200px); }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .maps-wrap { gap: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="float-ring"></div>
+  <a href="tel:+33XXXXXXXXX" class="float-btn" aria-label="Appeler Maison Grill">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+    </svg>
+  </a>
+
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">Maison <span>Grill</span></a>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#avis">Avis</a></li>
+      <li><a href="#maps">Accès</a></li>
+    </ul>
+    <div class="nav-cta-desktop">
+      <a href="tel:+33XXXXXXXXX" class="btn-call">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        Réserver une table
+      </a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <button class="mobile-close" id="mobileClose">✕</button>
+    <a href="#menu"    class="m-link">Menu</a>
+    <a href="#galerie" class="m-link">Galerie</a>
+    <a href="#avis"    class="m-link">Avis</a>
+    <a href="#maps"    class="m-link">Accès</a>
+    <a href="tel:+33XXXXXXXXX" class="btn-call" style="font-size:.95rem;padding:15px 36px;">Appeler</a>
+  </div>
+
+  <section id="hero">
+    <div class="hero-img"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="badge-dot"></div>
+        Restaurant &amp; Grill — Paris
+      </div>
+      <h1 class="hero-title">
+        L'art de la<br>
+        <em class="gold-text">braise parfaite.</em>
+      </h1>
+      <p class="hero-sub">
+        Viandes maturées, feux de bois, saveurs authentiques.<br>
+        Une expérience gastronomique gravée dans la mémoire.
+      </p>
+      <div class="hero-btns">
+        <a href="tel:+33XXXXXXXXX" class="btn-call-hero">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          Appeler &amp; Réserver
+        </a>
+        <a href="#menu" class="btn-outline-gold">Voir le menu</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat">
+       
+      
+      <div class="h-stat">
+       
+
+      </div>
+      
+        
+        
+      
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      
+    </div>
+  </section>
+
+  <div id="intro">
+    <div class="intro-ticker">
+      <div class="ticker-item"><span class="ticker-dot">✦</span> Viandes Maturées</div>
+      <div class="ticker-item"><span class="ticker-dot">✦</span> Cuisson au Feu de Bois</div>
+      <div class="ticker-item"><span class="ticker-dot">✦</span> Produits Frais &amp; Locaux</div>
+      <div class="ticker-item"><span class="ticker-dot">✦</span> Cave à Vins Sélectionnée</div>
+      <div class="ticker-item"><span class="ticker-dot">✦</span> Service du Lundi au Dimanche</div>
+      <div class="ticker-item"><span class="ticker-dot">✦</span> Privatisation Possible</div>
+      <div class="ticker-item"><span class="ticker-dot">✦</span> Viandes Maturées</div>
+      <div class="ticker-item"><span class="ticker-dot">✦</span> Cuisson au Feu de Bois</div>
+      <div class="ticker-item"><span class="ticker-dot">✦</span> Produits Frais &amp; Locaux</div>
+      <div class="ticker-item"><span class="ticker-dot">✦</span> Cave à Vins Sélectionnée</div>
+      <div class="ticker-item"><span class="ticker-dot">✦</span> Service du Lundi au Dimanche</div>
+      <div class="ticker-item"><span class="ticker-dot">✦</span> Privatisation Possible</div>
+    </div>
+  </div>
+
+  <section id="menu">
+    <div class="menu-header reveal">
+      <span class="section-eyebrow">Notre carte</span>
+      <h2 class="section-title">Une cuisine <span class="gold-text">signature</span></h2>
+      <div class="gold-line center"></div>
+    </div>
+    <div class="menu-tabs reveal">
+      <button class="tab-btn active" data-tab="grillades">🔥 Grillades</button>
+      <button class="tab-btn" data-tab="entrees">🥗 Entrées</button>
+      <button class="tab-btn" data-tab="desserts">🍮 Desserts</button>
+      <button class="tab-btn" data-tab="boissons">🍷 Boissons</button>
+    </div>
+
+    <div class="menu-section active" id="tab-grillades">
+      <div class="menu-grid">
+        <div class="menu-card reveal">
+          <div class="menu-card-emoji">🥩</div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><span class="menu-card-name">Côte de Bœuf Maturée</span><span class="menu-card-price">49€</span></div>
+            <p class="menu-card-desc">Pièce de 600g maturée 45 jours, cuisson au feu de bois, beurre maître d'hôtel, fleur de sel.</p>
+            <span class="menu-badge">⭐ Signature</span>
+          </div>
+        </div>
+        <div class="menu-card reveal" style="transition-delay:.06s">
+          <div class="menu-card-emoji">🍗</div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><span class="menu-card-name">Poulet de Bresse Entier</span><span class="menu-card-price">34€</span></div>
+            <p class="menu-card-desc">Poulet Label Rouge, herbes fraîches, citron confit, jus corsé au thym et romarin.</p>
+          </div>
+        </div>
+        <div class="menu-card reveal" style="transition-delay:.12s">
+          <div class="menu-card-emoji">🥓</div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><span class="menu-card-name">Entrecôte Black Angus</span><span class="menu-card-price">38€</span></div>
+            <p class="menu-card-desc">Entrecôte de 350g, sauce au poivre vert, frites maison et salade fraîche.</p>
+            <span class="menu-badge">🔥 Coup de cœur</span>
+          </div>
+        </div>
+        <div class="menu-card reveal" style="transition-delay:.18s">
+          <div class="menu-card-emoji">🦐</div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><span class="menu-card-name">Crevettes Royales Grillées</span><span class="menu-card-price">28€</span></div>
+            <p class="menu-card-desc">6 crevettes royales marinées à l'ail et citron, grillées à la plancha, sauce vierge.</p>
+          </div>
+        </div>
+        <div class="menu-card reveal" style="transition-delay:.24s">
+          <div class="menu-card-emoji">🐑</div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><span class="menu-card-name">Carré d'Agneau</span><span class="menu-card-price">44€</span></div>
+            <p class="menu-card-desc">Carré d'agneau du Limousin, croûte de pistache et herbes, jus à la menthe fraîche.</p>
+          </div>
+        </div>
+        <div class="menu-card reveal" style="transition-delay:.3s">
+          <div class="menu-card-emoji">🌽</div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><span class="menu-card-name">Planche du Grillardin</span><span class="menu-card-price">56€</span></div>
+            <p class="menu-card-desc">Assortiment bœuf, poulet et merguez maison pour 2 personnes, accompagnements variés.</p>
+            <span class="menu-badge">👥 Pour 2</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-section" id="tab-entrees">
+      <div class="menu-grid">
+        <div class="menu-card reveal">
+          <div class="menu-card-emoji">🥗</div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><span class="menu-card-name">Burrata Crémeuse</span><span class="menu-card-price">14€</span></div>
+            <p class="menu-card-desc">Burrata de bufflonne, tomates cerises rôties, huile de basilic, fleur de sel.</p>
+            <span class="menu-badge">⭐ Signature</span>
+          </div>
+        </div>
+        <div class="menu-card reveal" style="transition-delay:.06s">
+          <div class="menu-card-emoji">🍢</div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><span class="menu-card-name">Brochettes de Saint-Jacques</span><span class="menu-card-price">18€</span></div>
+            <p class="menu-card-desc">Noix de Saint-Jacques poêlées, velouté de butternut, noisettes grillées.</p>
+          </div>
+        </div>
+        <div class="menu-card reveal" style="transition-delay:.12s">
+          <div class="menu-card-emoji">🧅</div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><span class="menu-card-name">Soupe à l'Oignon Gratinée</span><span class="menu-card-price">11€</span></div>
+            <p class="menu-card-desc">Recette traditionnelle, gruyère AOP fondu, croûtons maison et bouillon maison.</p>
+          </div>
+        </div>
+        <div class="menu-card reveal" style="transition-delay:.18s">
+          <div class="menu-card-emoji">🥩</div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><span class="menu-card-name">Tartare de Bœuf</span><span class="menu-card-price">17€</span></div>
+            <p class="menu-card-desc">Haché minute, câpres, cornichons, jaune d'œuf, moutarde à l'ancienne, toast brioché.</p>
+            <span class="menu-badge">🔥 Populaire</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-section" id="tab-desserts">
+      <div class="menu-grid">
+        <div class="menu-card reveal">
+          <div class="menu-card-emoji">🍮</div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><span class="menu-card-name">Crème Brûlée Vanille Bourbon</span><span class="menu-card-price">9€</span></div>
+            <p class="menu-card-desc">Recette maison, vanille de Madagascar, caramel croustillant à la cassonade.</p>
+            <span class="menu-badge">⭐ Signature</span>
+          </div>
+        </div>
+        <div class="menu-card reveal" style="transition-delay:.06s">
+          <div class="menu-card-emoji">🍫</div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><span class="menu-card-name">Fondant Chocolat Noir</span><span class="menu-card-price">10€</span></div>
+            <p class="menu-card-desc">Coulant au chocolat Valrhona 70%, glace vanille maison, pralin.</p>
+          </div>
+        </div>
+        <div class="menu-card reveal" style="transition-delay:.12s">
+          <div class="menu-card-emoji">🍓</div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><span class="menu-card-name">Pavlova Fruits Rouges</span><span class="menu-card-price">11€</span></div>
+            <p class="menu-card-desc">Meringue croquante, chantilly légère, coulis fraise-framboise, fruits frais de saison.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-section" id="tab-boissons">
+      <div class="menu-grid">
+        <div class="menu-card reveal">
+          <div class="menu-card-emoji">🍷</div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><span class="menu-card-name">Bordeaux Saint-Émilion</span><span class="menu-card-price">38€</span></div>
+            <p class="menu-card-desc">Bouteille 75cl, millésime 2018, tanins élégants, idéal avec nos grillades.</p>
+            <span class="menu-badge">🍷 Recommandé</span>
+          </div>
+        </div>
+        <div class="menu-card reveal" style="transition-delay:.06s">
+          <div class="menu-card-emoji">🥂</div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><span class="menu-card-name">Champagne Brut</span><span class="menu-card-price">55€</span></div>
+            <p class="menu-card-desc">Bouteille 75cl, champagne Grande Cuvée, bulles fines et fraîches.</p>
+          </div>
+        </div>
+        <div class="menu-card reveal" style="transition-delay:.12s">
+          <div class="menu-card-emoji">🫖</div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><span class="menu-card-name">Softs &amp; Eau Minérale</span><span class="menu-card-price">4€</span></div>
+            <p class="menu-card-desc">Perrier, Evian, Coca-Cola, jus de fruits frais pressés.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galerie">
+    <div class="galerie-header reveal">
+      <span class="section-eyebrow">Notre univers</span>
+      <h2 class="section-title">La <span class="gold-text">Maison Grill</span> en images</h2>
+      <div class="gold-line center"></div>
+    </div>
+    <div class="galerie-grid container">
+      <div class="gal-item reveal fade">
+        <div class="gal-img gal-img-1"></div>
+        <div class="gal-overlay"><span class="gal-label">Notre Grill</span></div>
+      </div>
+      <div class="gal-item reveal fade" style="transition-delay:.08s">
+        <div class="gal-img gal-img-2"></div>
+        <div class="gal-overlay"><span class="gal-label">Fraîcheur du marché</span></div>
+      </div>
+      <div class="gal-item reveal fade" style="transition-delay:.16s">
+        <div class="gal-img gal-img-3"></div>
+        <div class="gal-overlay"><span class="gal-label">Viandes sélectionnées</span></div>
+      </div>
+      <div class="gal-item reveal fade" style="transition-delay:.08s">
+        <div class="gal-img gal-img-4"></div>
+        <div class="gal-overlay"><span class="gal-label">Ambiance feu de bois</span></div>
+      </div>
+      <div class="gal-item reveal fade" style="transition-delay:.16s">
+        <div class="gal-img gal-img-5"></div>
+        <div class="gal-overlay"><span class="gal-label">Assiettes signatures</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="avis">
+    <div class="avis-header reveal">
+      <span class="section-eyebrow">Témoignages</span>
+      <h2 class="section-title">Ce que disent <span class="gold-text">nos convives</span></h2>
+      <div class="gold-line center"></div>
+    </div>
+    <div class="avis-grid">
+      <div class="avis-card featured reveal" style="transition-delay:.05s">
+        <div class="avis-source">Google ★</div>
+        <div class="avis-quote">"</div>
+        <div class="avis-stars" style="margin-top:28px;">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="avis-text">Une expérience inoubliable. La côte de bœuf maturée est tout simplement sublime — cuisson parfaite, viande fondante. Le service est impeccable et l'ambiance chaleureuse. Je recommande les yeux fermés.</p>
+        <div class="avis-author">
+          <div class="avis-avatar">SR</div>
+          <div><div class="avis-name">Sophie R.</div><div class="avis-date">Client fidèle · Il y a 2 semaines</div></div>
+        </div>
+      </div>
+      <div class="avis-card reveal" style="transition-delay:.1s">
+        <div class="avis-source">Google ★</div>
+        <div class="avis-quote">"</div>
+        <div class="avis-stars" style="margin-top:28px;">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="avis-text">Dîner en famille pour un anniversaire et c'était parfait. La planche du grillardin pour 2 était généreuse et délicieuse. Les frites maison sont les meilleures que j'ai mangées à Paris. On reviendra !</p>
+        <div class="avis-author">
+          <div class="avis-avatar">ML</div>
+          <div><div class="avis-name">Marc L.</div><div class="avis-date">Occasion spéciale · Il y a 1 mois</div></div>
+        </div>
+      </div>
+      <div class="avis-card reveal" style="transition-delay:.15s">
+        <div class="avis-source">Google ★</div>
+        <div class="avis-quote">"</div>
+        <div class="avis-stars" style="margin-top:28px;">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="avis-text">Le meilleur steak que j'ai eu depuis des années. Le fondant chocolat en dessert était divin. L'équipe est attentionnée sans être intrusive. Cadre élégant, prix justifiés pour la qualité. Un vrai coup de cœur.</p>
+        <div class="avis-author">
+          <div class="avis-avatar">AC</div>
+          <div><div class="avis-name">Amélie C.</div><div class="avis-date">Première visite · Il y a 3 semaines</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="maps">
+    <div class="maps-wrap">
+      <div class="maps-info reveal left">
+        <span class="section-eyebrow">Nous trouver</span>
+        <h2 class="section-title">Venez nous <span class="gold-text">rendre visite</span></h2>
+        <div class="gold-line"></div>
+        <div class="maps-details">
+          <div class="maps-detail-item">
+            <div class="maps-icon">📍</div>
+            <div><div class="maps-detail-title">Adresse</div><p class="maps-detail-text">12 Rue de la Paix<br>75008 Paris, France</p></div>
+          </div>
+          <div class="maps-detail-item">
+            <div class="maps-icon">📞</div>
+            <div><div class="maps-detail-title">Téléphone</div><p class="maps-detail-text"><a href="tel:+33XXXXXXXXX" style="color:var(--gold);text-decoration:none;">+33 X XX XX XX XX</a></p></div>
+          </div>
+          <div class="maps-detail-item">
+            <div class="maps-icon">🕐</div>
+            <div><div class="maps-detail-title">Horaires</div><p class="maps-detail-text">Lun – Ven : 12h–14h30 · 19h–23h<br>Sam – Dim : 12h–15h · 19h–23h30</p></div>
+          </div>
+          <div class="maps-detail-item">
+            <div class="maps-icon">🚇</div>
+            <div><div class="maps-detail-title">Accès</div><p class="maps-detail-text">Métro Opéra (L3, L7, L8)<br>Parking à 200m</p></div>
+          </div>
+        </div>
+        <div class="maps-cta">
+          <a href="tel:+33XXXXXXXXX" class="btn-call">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            Réserver une table
+          </a>
+        </div>
+      </div>
+      <div class="map-container reveal right">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.142047540284!2d2.328938315674395!3d48.87013087928866!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e3ea31e50db%3A0xb50b8a7f5cf12730!2sRue%20de%20la%20Paix%2C%2075002%20Paris!5e0!3m2!1sfr!2sfr!4v1234567890"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Maison Grill — Localisation">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta-band">
+    <div class="reveal">
+      <p class="section-eyebrow" style="display:block;text-align:center;">Une faim irrésistible ?</p>
+      <h2 class="cta-band-title">Réservez votre table <span class="gold-text">ce soir.</span></h2>
+      <p class="cta-band-sub">Appelez-nous directement ou passez nous voir. La braise est prête, la table vous attend.</p>
+      <div class="cta-band-btns">
+        <a href="tel:+33XXXXXXXXX" class="btn-call" style="font-size:.95rem;padding:15px 34px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          Appeler maintenant
+        </a>
+        <a href="#maps" class="btn-outline-gold" style="font-size:.9rem;padding:14px 30px;">Voir l'adresse</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Maison <span>Grill</span></div>
+        <p class="footer-brand-desc">Restaurant &amp; Grill premium au cœur de Paris. Une cuisine authentique, des produits d'exception, une expérience unique depuis 2012.</p>
+        <div class="footer-socials">
+          <a href="#" class="soc-btn" aria-label="Instagram">ig</a>
+          <a href="#" class="soc-btn" aria-label="Facebook">fb</a>
+          <a href="#" class="soc-btn" aria-label="TikTok">tk</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#hero">Accueil</a></li>
+          <li><a href="#menu">Notre Menu</a></li>
+          <li><a href="#galerie">Galerie</a></li>
+          <li><a href="#avis">Avis clients</a></li>
+          <li><a href="#maps">Nous trouver</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Horaires</h4>
+        <ul style="list-style:none;">
+          <li style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:.84rem;"><span style="color:var(--grey-light)">Lun – Ven</span><span style="color:var(--white)">12h – 23h</span></li>
+          <li style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:.84rem;"><span style="color:var(--gold)">Sam – Dim</span><span style="color:var(--gold)">12h – 23h30</span></li>
+        </ul>
+        <br>
+        <a href="tel:+33XXXXXXXXX" class="btn-call" style="font-size:.78rem;padding:9px 18px;">Réserver</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-row">
+          <span class="f-icon">📍</span>
+          <p><strong>Adresse</strong>12 Rue de la Paix<br>75008 Paris, France</p>
+        </div>
+        <div class="footer-contact-row">
+          <span class="f-icon">📞</span>
+          <p><strong>Téléphone</strong><a href="tel:+33XXXXXXXXX" style="color:var(--gold);text-decoration:none;">+33 X XX XX XX XX</a></p>
+        </div>
+        <div class="footer-contact-row">
+          <span class="f-icon">✉️</span>
+          <p><strong>Email</strong><a href="mailto:contact@maison-grill.fr" style="color:var(--grey-light);text-decoration:none;">contact@maison-grill.fr</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 <span>Maison Grill</span> · Tous droits réservés · Paris, France</p>
+      <p>Fait avec <span>♥</span> pour les amoureux de la bonne cuisine</p>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileClose = document.getElementById('mobileClose');
+    const mLinks = document.querySelectorAll('.m-link');
+
+    hamburger.addEventListener('click', () => mobileNav.classList.add('open'));
+    mobileClose.addEventListener('click', () => mobileNav.classList.remove('open'));
+    mLinks.forEach(l => l.addEventListener('click', () => mobileNav.classList.remove('open')));
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    revealEls.forEach(el => observer.observe(el));
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabSections = document.querySelectorAll('.menu-section');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        tabSections.forEach(s => {
+          s.classList.remove('active');
+          if (s.id === 'tab-' + target) {
+            s.classList.add('active');
+            s.querySelectorAll('.reveal').forEach(el => {
+              el.classList.remove('visible');
+              setTimeout(() => observer.observe(el), 10);
+            });
+          }
+        });
+      });
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 72, behavior: 'smooth' });
+      });
+    });
+  </script>
+
+</body>
+</html>
